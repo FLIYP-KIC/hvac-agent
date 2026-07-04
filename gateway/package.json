@@ -1,0 +1,17 @@
+{
+  "name": "@hvac/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types src/main.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.0",
+    "@hvac/ops-db": "workspace:*",
+    "@hvac/shared-calendar": "workspace:*",
+    "@hvac/shared-config": "workspace:*",
+    "@trigger.dev/sdk": "^3.3.0",
+    "hono": "^4.6.0"
+  }
+}

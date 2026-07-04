@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist"
+  },
+  "include": ["src", "test"],
+  "references": [
+    { "path": "../shared/config" },
+    { "path": "../shared/calendar" },
+    { "path": "../ops-db" }
+  ]
+}
