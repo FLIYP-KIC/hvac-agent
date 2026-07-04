@@ -4,3 +4,4 @@ packages:
   - gateway
   - voice-agent
   - missed-call-textback
+  - observability

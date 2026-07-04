@@ -8,6 +8,7 @@ export default defineConfig({
       "gateway/**/*.test.ts",
       "voice-agent/**/*.test.ts",
       "missed-call-textback/**/*.test.ts",
+      "observability/**/*.test.ts",
       "tests/**/*.test.ts",
     ],
     environment: "node",

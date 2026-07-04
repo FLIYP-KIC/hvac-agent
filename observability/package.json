@@ -1,0 +1,16 @@
+{
+  "name": "@hvac/observability",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@hvac/ops-db": "workspace:*",
+    "@hvac/shared-calendar": "workspace:*",
+    "@hvac/shared-config": "workspace:*",
+    "@hvac/shared-twilio": "workspace:*",
+    "@trigger.dev/sdk": "^3.3.0"
+  }
+}
