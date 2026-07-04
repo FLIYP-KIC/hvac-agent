@@ -69,6 +69,24 @@ importers:
         specifier: ^3.24.0
         version: 3.25.76
 
+  observability:
+    dependencies:
+      '@hvac/ops-db':
+        specifier: workspace:*
+        version: link:../ops-db
+      '@hvac/shared-calendar':
+        specifier: workspace:*
+        version: link:../shared/calendar
+      '@hvac/shared-config':
+        specifier: workspace:*
+        version: link:../shared/config
+      '@hvac/shared-twilio':
+        specifier: workspace:*
+        version: link:../shared/twilio
+      '@trigger.dev/sdk':
+        specifier: ^3.3.0
+        version: 3.3.17(zod@3.25.76)
+
   ops-db:
     dependencies:
       pg:

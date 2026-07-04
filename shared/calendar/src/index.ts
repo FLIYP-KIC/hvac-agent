@@ -118,6 +118,17 @@ export async function getAvailableSlots(
   return slots;
 }
 
+/** Is the business open at this instant, in its own timezone? (hours + weekday only) */
+export function isOpenAt(config: ClientConfig, at: Date): boolean {
+  const p = localParts(config.timezone, at);
+  const hours = config.businessHours[p.weekday as (typeof WEEKDAYS)[number]];
+  if (!hours) return false;
+  const minutes = p.hour * 60 + p.minute;
+  const [oh, om] = hours.open.split(":").map(Number) as [number, number];
+  const [ch, cm] = hours.close.split(":").map(Number) as [number, number];
+  return minutes >= oh * 60 + om && minutes < ch * 60 + cm;
+}
+
 /**
  * Book with a re-verify at write time (D14): between offering a slot and the
  * caller picking it, another caller may have taken it. Verify → create; taken ⇒
