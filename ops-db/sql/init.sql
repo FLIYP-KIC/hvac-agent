@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS clients (
   timezone       text NOT NULL DEFAULT 'America/Phoenix',  -- IANA (D15)
   config         jsonb NOT NULL,                -- shared/config ClientConfig
   paused_until   timestamptz,                   -- owner PAUSE TODAY command (D17)
+  last_digest_date text,                        -- "YYYY-MM-DD" local; once-per-day guard
   created_at     timestamptz NOT NULL DEFAULT now(),
   updated_at     timestamptz NOT NULL DEFAULT now()
 );
@@ -121,6 +122,7 @@ CREATE TABLE IF NOT EXISTS appointments (
   tech_calendar_id  text NOT NULL,
   calendar_event_id text,
   status            text NOT NULL DEFAULT 'booked' CHECK (status IN ('booked','cancelled')),
+  reminder_sent     boolean NOT NULL DEFAULT false,
   booked_at         timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS appointments_client_idx ON appointments (client_id, slot_start);
