@@ -1,0 +1,74 @@
+version: "3.9"
+
+services:
+  # Database is Neon (managed Postgres) — no local postgres container needed.
+  # Run sql/init.sql once against your Neon connection string instead:
+  #   psql "$NEON_DATABASE_URL" -f sql/init.sql
+
+  redis:
+    image: redis:7-alpine
+    container_name: hvac_redis
+    restart: unless-stopped
+
+  # Firecrawl self-hosted needs a headless-browser microservice + redis + api + worker.
+  # These images/tags track the open-source firecrawl repo (github.com/mendableai/firecrawl) —
+  # check that repo's docker-compose.yaml for current image names before deploying,
+  # since self-host packaging has changed more than once.
+  playwright-service:
+    image: ghcr.io/mendableai/playwright-service:latest
+    container_name: hvac_playwright
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+    expose:
+      - "3000"
+
+  firecrawl-api:
+    image: ghcr.io/mendableai/firecrawl:latest
+    container_name: hvac_firecrawl_api
+    restart: unless-stopped
+    depends_on:
+      - redis
+      - playwright-service
+    environment:
+      PORT: 3002
+      REDIS_URL: redis://redis:6379
+      REDIS_RATE_LIMIT_URL: redis://redis:6379
+      PLAYWRIGHT_MICROSERVICE_URL: http://playwright-service:3000
+      USE_DB_AUTHENTICATION: "false"
+    ports:
+      - "3002:3002"
+    command: ["node", "dist/src/index.js"]
+
+  firecrawl-worker:
+    image: ghcr.io/mendableai/firecrawl:latest
+    container_name: hvac_firecrawl_worker
+    restart: unless-stopped
+    depends_on:
+      - redis
+      - playwright-service
+    environment:
+      REDIS_URL: redis://redis:6379
+      REDIS_RATE_LIMIT_URL: redis://redis:6379
+      PLAYWRIGHT_MICROSERVICE_URL: http://playwright-service:3000
+      USE_DB_AUTHENTICATION: "false"
+    command: ["node", "dist/src/services/queue-worker.js"]
+
+  # Our own worker: calls the Google Places API (never Google Maps scraping),
+  # writes leads to Postgres, and optionally calls Firecrawl against each
+  # business's OWN website (not Google) for enrichment.
+  lead_worker:
+    build: ./worker
+    container_name: hvac_lead_worker
+    restart: "no"
+    depends_on:
+      firecrawl-api:
+        condition: service_started
+    environment:
+      DATABASE_URL: ${NEON_DATABASE_URL}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY}
+      FIRECRAWL_API_URL: http://firecrawl-api:3002
+      PAGESPEED_API_KEY: ${PAGESPEED_API_KEY}
+    volumes:
+      - ./worker:/app
+    command: ["python", "town_grid_search.py"]

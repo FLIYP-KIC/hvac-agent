@@ -1,0 +1,29 @@
+# secrets — every subsystem folder
+.env
+.env.*
+!.env.example
+**/.env
+!**/.env.example
+*.pem
+*credentials*.json
+
+# node
+node_modules/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# trigger.dev
+.trigger/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# os/editor
+.DS_Store
+.vscode/
+.idea/

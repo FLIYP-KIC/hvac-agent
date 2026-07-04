@@ -1,0 +1,20 @@
+{
+  "name": "hvac-agent",
+  "private": true,
+  "version": "0.1.0",
+  "description": "FlipKickLabs HVAC AI receptionist platform — voice agent, missed-call text-back, lead scraper",
+  "engines": { "node": ">=22" },
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "test": "vitest run",
+    "test:adversarial": "vitest run tests/adversarial",
+    "test:fallback": "vitest run tests/fallback",
+    "typecheck": "tsc --build",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

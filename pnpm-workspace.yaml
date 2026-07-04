@@ -1,0 +1,6 @@
+packages:
+  - shared/*
+  - ops-db
+  - gateway
+  - voice-agent
+  - missed-call-textback
