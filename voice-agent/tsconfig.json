@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist"
+  },
+  "include": ["src", "tasks", "agent-config", "test"],
+  "references": [
+    { "path": "../shared/config" },
+    { "path": "../shared/triage" },
+    { "path": "../shared/calendar" },
+    { "path": "../shared/escalation" },
+    { "path": "../shared/twilio" },
+    { "path": "../ops-db" }
+  ]
+}

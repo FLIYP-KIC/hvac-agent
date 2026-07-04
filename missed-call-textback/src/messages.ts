@@ -1,6 +1,8 @@
 import type { ClientConfig } from "@hvac/shared-config";
-import { localDateISO, localParts, type Slot } from "@hvac/shared-calendar";
+import { smsSlotLabel, type Slot } from "@hvac/shared-calendar";
 import { chainTotalMinutes } from "@hvac/shared-escalation";
+
+export { smsSlotLabel };
 
 /**
  * Every outbound template (TASKS §4.4). Config-driven — zero client-specific
@@ -52,25 +54,3 @@ export function p4RoutingMessage(cfg: ClientConfig): string {
   return `Thanks - I'll pass this to the ${cfg.companyName} office and someone will call you back.`;
 }
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-/** "Today 1-3pm" / "Tmrw 9-11am" / "Thu 7-8am" — compact, screenshot-friendly. */
-export function smsSlotLabel(slot: Slot, tz: string, now: Date): string {
-  const slotDate = localDateISO(tz, slot.start);
-  let day: string;
-  if (slotDate === localDateISO(tz, now)) day = "Today";
-  else if (slotDate === localDateISO(tz, new Date(now.getTime() + DAY_MS))) day = "Tmrw";
-  else {
-    const wd = localParts(tz, slot.start).weekday;
-    day = wd.charAt(0).toUpperCase() + wd.slice(1);
-  }
-  const s = localParts(tz, slot.start).hour;
-  const e = localParts(tz, slot.end).hour;
-  const h12 = (h: number) => ((h + 11) % 12) + 1;
-  const suffix = (h: number) => (h < 12 ? "am" : "pm");
-  const range =
-    suffix(s) === suffix(e)
-      ? `${h12(s)}-${h12(e)}${suffix(e)}`
-      : `${h12(s)}${suffix(s)}-${h12(e)}${suffix(e)}`;
-  return `${day} ${range}`;
-}

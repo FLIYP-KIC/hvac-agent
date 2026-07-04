@@ -141,4 +141,5 @@ export async function bookSlot(
 }
 
 export { localDateISO, localParts, wallTimeToUtc } from "./time.js";
+export { smsSlotLabel } from "./format.js";
 export { googleCalendarProvider } from "./google.js";

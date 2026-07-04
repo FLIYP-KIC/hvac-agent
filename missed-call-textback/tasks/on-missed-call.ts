@@ -15,7 +15,7 @@ export const onMissedCall = task({
     from: string;
     to: string;
     callStatus: string;
-    source: "dial-status" | "dr";
+    source: "dial-status" | "dr" | "voice-unresolved";
   }) => {
     const db = opsPool();
 
