@@ -114,7 +114,15 @@ function serializeSlots(slots: Slot[]): SerializedSlot[] {
 }
 
 async function offerSlots(deps: EngineDeps, to: string, tier?: Tier): Promise<void> {
-  const slots = await deps.getSlots();
+  let slots: Slot[];
+  try {
+    slots = await deps.getSlots();
+  } catch (error) {
+    // Calendar down ⇒ clean human handoff, never a guessed booking (SECURITY §4).
+    await deps.logOps("error", "calendar.failed", { error: String(error) });
+    await send(deps, to, humanCallbackMessage(deps.config));
+    return;
+  }
   if (slots.length === 0) {
     await deps.logOps("warn", "slots.none_available", {});
     await send(deps, to, humanCallbackMessage(deps.config));
@@ -197,7 +205,9 @@ export async function handleInboundSms(
           await deps.logOps("info", "slots.taken_reoffer", {});
           await offerSlots(deps, sender);
         } else {
-          throw error;
+          // Calendar write failed ⇒ never claim a booking that didn't happen.
+          await deps.logOps("error", "calendar.failed", { error: String(error) });
+          await send(deps, sender, humanCallbackMessage(deps.config));
         }
       }
       return;
