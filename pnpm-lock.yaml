@@ -59,6 +59,9 @@ importers:
       '@hvac/shared-triage':
         specifier: workspace:*
         version: link:../shared/triage
+      '@hvac/shared-twilio':
+        specifier: workspace:*
+        version: link:../shared/twilio
       '@trigger.dev/sdk':
         specifier: ^3.3.0
         version: 3.3.17(zod@3.25.76)
@@ -98,6 +101,38 @@ importers:
       '@hvac/shared-config':
         specifier: workspace:*
         version: link:../config
+
+  shared/twilio: {}
+
+  voice-agent:
+    dependencies:
+      '@anthropic-ai/sdk':
+        specifier: ^0.39.0
+        version: 0.39.0
+      '@hvac/ops-db':
+        specifier: workspace:*
+        version: link:../ops-db
+      '@hvac/shared-calendar':
+        specifier: workspace:*
+        version: link:../shared/calendar
+      '@hvac/shared-config':
+        specifier: workspace:*
+        version: link:../shared/config
+      '@hvac/shared-escalation':
+        specifier: workspace:*
+        version: link:../shared/escalation
+      '@hvac/shared-triage':
+        specifier: workspace:*
+        version: link:../shared/triage
+      '@hvac/shared-twilio':
+        specifier: workspace:*
+        version: link:../shared/twilio
+      '@trigger.dev/sdk':
+        specifier: ^3.3.0
+        version: 3.3.17(zod@3.25.76)
+      zod:
+        specifier: ^3.24.0
+        version: 3.25.76
 
 packages:
 

@@ -1,0 +1,20 @@
+{
+  "name": "@hvac/voice-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate-agent": "node --experimental-strip-types agent-config/generate-agent.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@hvac/ops-db": "workspace:*",
+    "@hvac/shared-calendar": "workspace:*",
+    "@hvac/shared-config": "workspace:*",
+    "@hvac/shared-escalation": "workspace:*",
+    "@hvac/shared-triage": "workspace:*",
+    "@hvac/shared-twilio": "workspace:*",
+    "@trigger.dev/sdk": "^3.3.0",
+    "zod": "^3.24.0"
+  }
+}
