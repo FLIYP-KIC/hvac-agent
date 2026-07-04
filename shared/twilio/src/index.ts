@@ -1,3 +1,5 @@
+export { countSegments, enforceSendable, MessageTooLongError } from "./segments.js";
+
 /**
  * Minimal Twilio REST send — Messaging Service only, shared infra plumbing
  * (voice-agent and missed-call-textback both send SMS and may not import each
