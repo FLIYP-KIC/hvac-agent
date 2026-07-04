@@ -1,0 +1,19 @@
+{
+  "name": "@hvac/missed-call-textback",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@hvac/ops-db": "workspace:*",
+    "@hvac/shared-calendar": "workspace:*",
+    "@hvac/shared-config": "workspace:*",
+    "@hvac/shared-escalation": "workspace:*",
+    "@hvac/shared-triage": "workspace:*",
+    "@trigger.dev/sdk": "^3.3.0",
+    "zod": "^3.24.0"
+  }
+}
