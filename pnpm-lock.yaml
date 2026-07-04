@@ -34,6 +34,12 @@ importers:
         specifier: ^3.24.0
         version: 3.25.76
 
+  shared/triage:
+    dependencies:
+      '@hvac/shared-config':
+        specifier: workspace:*
+        version: link:../config
+
 packages:
 
   '@esbuild/aix-ppc64@0.28.1':
