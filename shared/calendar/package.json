@@ -1,0 +1,13 @@
+{
+  "name": "@hvac/shared-calendar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@hvac/shared-config": "workspace:*",
+    "google-auth-library": "^9.15.0"
+  }
+}
